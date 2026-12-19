@@ -7,6 +7,7 @@ Revision history for Perl extension Sub::Retry
     - Fix the SYNOPSIS so the example actually throws on HTTP errors
       (eserte, #11)
     - Replace Travis CI with GitHub Actions
+    - Document the return value when every attempt fails (#10)
     - Require Perl 5.24 or later (the Perl toolchain minimum)
 
 0.06 2013-08-14T01:49:55Z
