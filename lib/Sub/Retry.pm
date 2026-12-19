@@ -2,7 +2,7 @@ package Sub::Retry;
 use strict;
 use warnings;
 use 5.024;
-our $VERSION = '0.06';
+our $VERSION = '0.07';
 use parent qw/Exporter/;
 use Time::HiRes qw/sleep/;
 
