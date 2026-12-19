@@ -49,7 +49,7 @@
       "runtime" : {
          "requires" : {
             "parent" : "0",
-            "perl" : "5.008001"
+            "perl" : "5.024"
          }
       }
    },
