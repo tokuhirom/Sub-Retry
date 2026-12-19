@@ -92,7 +92,7 @@ You can also customize the retry condition. In that case C<< \&retry_if >> speci
         defined $res ? 0 : 1;
     };
 
-If every attempt is judged a failure, C<retry> rethrows the exception from the
+If every attempt is judged a failure, C<retry> throws the exception from the
 last attempt if it died. Otherwise (C<< \&retry_if >> kept returning true even
 though the code did not die) it returns a false value; the return value of the
 last attempt is B<not> returned. If you need it, keep it yourself:
