@@ -2,6 +2,8 @@ Revision history for Perl extension Sub::Retry
 
 {{$NEXT}}
 
+0.08 2026-12-22T00:24:51Z
+
     - Pass the return value of the main callback to a custom retry_if callback
       even when retry is called in void context. The main callback is called
       in scalar context in that case (abraxxa, #10)

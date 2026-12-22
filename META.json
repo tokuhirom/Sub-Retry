@@ -65,7 +65,7 @@
          "web" : "https://github.com/tokuhirom/Sub-Retry"
       }
    },
-   "version" : "0.07",
+   "version" : "0.08",
    "x_contributors" : [
       "Claude <noreply@anthropic.com>",
       "HIROSE Masaaki <hirose31@gmail.com>",
