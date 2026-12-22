@@ -99,6 +99,26 @@ subtest 'retry cond' => sub {
         is $i, 1;
     };
 
+    subtest 'arguments when dead' => sub {
+        my ( @args, $err );
+        my $code     = sub { die "FAIL" };
+        my $retry_if = sub { @args = @_; $err = $@; 0 };
+
+        my $x = retry 10, 0, $code, $retry_if;
+        is_deeply \@args, [undef], 'scalar';
+        like $err, qr/FAIL/;
+        is $x, undef, 'the exception is discarded';
+
+        my @x = retry 10, 0, $code, $retry_if;
+        is_deeply \@args, [], 'list';
+        like $err, qr/FAIL/;
+        is_deeply \@x, [];
+
+        retry 10, 0, $code, $retry_if;
+        is_deeply \@args, [undef], 'void';
+        like $err, qr/FAIL/;
+    };
+
     subtest 'success' => sub {
         my $x = retry 10, 0, sub {
             'ok';

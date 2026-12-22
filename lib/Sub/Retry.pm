@@ -98,6 +98,13 @@ You can also customize the retry condition. In that case C<< \&retry_if >> speci
 The CodeRef receives the return value even if you call C<retry> in void context.
 In that case C<< \&code >> is called in scalar context.
 
+If C<< \&code >> dies, the CodeRef gets no return value (C<undef>, or an empty
+list in list context) and the exception is in C<$@>. Return true to retry; if
+you return false, the exception is discarded. So check C<$@> before you use the
+return value:
+
+    sub { $@ || $_[0]->code == 401 }
+
 If every attempt is judged a failure, C<retry> throws the exception from the
 last attempt if it died. Otherwise (C<< \&retry_if >> kept returning true even
 though the code did not die) it returns a false value; the return value of the
