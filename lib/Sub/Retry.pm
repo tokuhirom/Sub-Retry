@@ -12,7 +12,7 @@ sub retry {
     my ( $times, $delay, $code, $retry_if ) = @_;
 
     # Nobody looks at the return value: neither the caller nor a custom retry_if.
-    my $discard = !defined(wantarray) && !$retry_if;
+    my $discard = (!defined wantarray) && !$retry_if;
 
     my $err;
     $retry_if ||= sub { $err };
