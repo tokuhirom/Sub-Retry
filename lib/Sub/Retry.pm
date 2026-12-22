@@ -11,6 +11,9 @@ our @EXPORT = qw/retry/;
 sub retry {
     my ( $times, $delay, $code, $retry_if ) = @_;
 
+    # Nobody looks at the return value: neither the caller nor a custom retry_if.
+    my $discard = !defined wantarray && !$retry_if;
+
     my $err;
     $retry_if ||= sub { $err };
 
@@ -24,7 +27,7 @@ sub retry {
                 return @ret;
             }
         }
-        elsif (not defined wantarray) {
+        elsif ($discard) {
             eval { $code->($n) };
             $err = $@;
             unless ($retry_if->()) {
@@ -91,6 +94,9 @@ You can also customize the retry condition. In that case C<< \&retry_if >> speci
         my $res = shift;
         defined $res ? 0 : 1;
     };
+
+The CodeRef receives the return value even if you call C<retry> in void context.
+In that case C<< \&code >> is called in scalar context.
 
 If every attempt is judged a failure, C<retry> throws the exception from the
 last attempt if it died. Otherwise (C<< \&retry_if >> kept returning true even

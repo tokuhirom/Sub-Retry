@@ -40,6 +40,9 @@ Sub::Retry provides the function named 'retry'.
             defined $res ? 0 : 1;
         };
 
+    The CodeRef receives the return value even if you call `retry` in void context.
+    In that case `\&code` is called in scalar context.
+
     If every attempt is judged a failure, `retry` throws the exception from the
     last attempt if it died. Otherwise (`\&retry_if` kept returning true even
     though the code did not die) it returns a false value; the return value of the

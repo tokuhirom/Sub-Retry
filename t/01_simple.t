@@ -111,7 +111,47 @@ subtest 'retry cond' => sub {
             (1, 2, 3);
         }, sub { my @ret = @_; join(':', @ret) eq '1:2:3' ? 0 : 1 };
         is_deeply \@x, [qw/1 2 3/];
-    }
+    };
+
+    subtest 'void context' => sub {
+        subtest 'retry_if receives the return value' => sub {
+            my $i = 0;
+            my @got;
+            my $context;
+            retry 10, 0, sub {
+                $context = wantarray;
+                return ++$i;
+            }, sub {
+                push @got, [@_];
+                $_[0] < 3;
+            };
+            is $i, 3, 'stops as soon as retry_if is satisfied';
+            is_deeply \@got, [[1], [2], [3]];
+            ok defined $context && !$context, '&code is called in scalar context';
+        };
+
+        subtest 'dead and retry' => sub {
+            my $i = 0;
+            eval {
+                retry 10, 0, sub {
+                    $i++;
+                    die "FAIL";
+                }, sub { $@ };
+                1;
+            } and fail 'should die';
+            is $i, 10;
+            like $@, qr/FAIL/;
+        };
+
+        subtest 'dead, then success' => sub {
+            my $i = 0;
+            retry 10, 0, sub {
+                die "FAIL" if ++$i < 3;
+                return 'ok';
+            }, sub { $@ || $_[0] ne 'ok' };
+            is $i, 3;
+        };
+    };
 };
 
 subtest 'omit trailing sleep' => sub {
